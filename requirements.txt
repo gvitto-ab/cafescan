@@ -1,0 +1,11 @@
+torch
+torchvision
+timm
+albumentations>=2.0
+opencv-python-headless
+scikit-learn
+scikit-image
+pandas
+matplotlib
+grad-cam
+gradio>=5.0

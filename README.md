@@ -15,6 +15,21 @@ python app.py
 
 `baixar_dados.py` baixa as fotos (cerca de 30 MB), `baseline.py` treina o modelo simples e `app.py` abre o protótipo em http://127.0.0.1:7860.
 
+### Treino da CNN
+
+Precisa de GPU (testado numa GTX 1660 de 6 GB, de 8 a 14 min por treino em 224 px):
+
+```
+python treino.py --experimento E3 --perda comum --backbone convnext_tiny --semente 1
+python treino.py --escolher      # compara os treinos e copia o melhor para modelos/cnn.pt
+python inferencia.py             # tamanho e latência em CPU
+python gradcam.py                # figura do Grad-CAM em resultados/
+```
+
+O `treino.py` tem os experimentos E1 a E4 do canvas (`--experimento`, `--backbone`, `--perda`, `--semente`). Cada treino grava o checkpoint em `modelos/`, uma linha em `resultados/experimentos.csv` e um run no MLflow (`mlflow ui --backend-store-uri sqlite:///mlflow.db`). Os resultados de todos os experimentos e as limitações estão no [model card](MODEL_CARD.md).
+
+Na GTX 16xx, o float16 dá NaN, então ali o treino roda em float32 (o `treino.py` detecta isso sozinho). Batch 16 em 224 px e 8 em 384 px cabem em 6 GB.
+
 ## Quem faz o quê
 
 | Arquivo | Responsável | Situação |
@@ -23,12 +38,12 @@ python app.py
 | `baseline.py` (classe majoritária e HSV + LBP + Random Forest) | Guilherme | pronto |
 | `avaliacao.py` (métricas × metas) | Guilherme | pronto |
 | `robustez.py` (brilho, desfoque e fundo) | Guilherme | pronto |
-| `app.py`, `historico.py` (protótipo Gradio) | Guilherme | pronto, usando o baseline |
-| `modelo.py` (backbone do timm com 2 cabeças) | Julio | a fazer |
-| `treino.py` (E1 a E4) | Julio | a fazer |
-| `gradcam.py` (mapa de calor) | Julio | a fazer |
-| `inferencia.py` (função `prever`, tamanho e latência) | Julio | a fazer |
-| Model card | Julio | a fazer |
+| `app.py`, `historico.py` (protótipo Gradio) | Guilherme | pronto, usando a CNN |
+| `modelo.py` (backbone do timm com 2 cabeças) | Julio | pronto |
+| `treino.py` (E1 a E4) | Julio | pronto |
+| `gradcam.py` (mapa de calor) | Julio | pronto |
+| `inferencia.py` (função `prever`, tamanho e latência) | Julio | pronto |
+| [Model card](MODEL_CARD.md) | Julio | pronto |
 
 ## Como as duas partes se encaixam
 
@@ -75,9 +90,19 @@ Usem a validação para escolher o modelo e deixem `--split teste` só para o re
 | Meta | 0,90 | 0,85 | 0,85 | 0,80 |
 | Classe majoritária | 0,10 | 0,00 | 0,00 | 0,55 |
 | HSV + LBP + Random Forest | 0,69 | 0,18 (cercosporiose) | 0,65 | 0,63 |
-| CNN multitarefa | a fazer | | | |
+| CNN multitarefa (ConvNeXt-Tiny, E3 com CE sem pesos) | 0,96 | 0,86 (cercosporiose) | 0,92 | 0,88 |
 
-O baseline piora muito com foto escura (F1 de 0,36) e com fundo de campo simulado (0,39). Os detalhes estão em `resultados/`.
+O baseline piora muito com foto escura (F1 de 0,36) e com fundo de campo simulado (0,39). Na validação, a CNN fica entre 0,93 e 0,97 em todas as condições do `robustez.py`. Os detalhes estão em `resultados/`.
+
+## Resultado final no teste (252 fotos)
+
+| Modelo | F1-macro (estresse) | Menor recall entre as doenças | QWK (severidade) | Acurácia (severidade) |
+|---|---|---|---|---|
+| Meta | 0,90 | 0,85 | 0,85 | 0,80 |
+| HSV + LBP + Random Forest | 0,69 | 0,18 (cercosporiose) | 0,64 | 0,62 |
+| CNN multitarefa | 0,92 | 0,86 (cercosporiose) | 0,91 | 0,86 |
+
+A CNN bate todas as metas de qualidade e a de latência (0,05 s por foto em CPU), mas não a de tamanho: o modelo tem 111 MB, e a meta é de 30 MB.
 
 ## Sobre os dados
 

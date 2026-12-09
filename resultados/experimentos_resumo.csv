@@ -1,0 +1,13 @@
+,,,,f1_macro,f1_macro,recall_min_doencas,recall_min_doencas,qwk_severidade,qwk_severidade,acuracia_severidade,acuracia_severidade,sementes
+,,,,mean,std,mean,std,mean,std,mean,std,
+experimento,backbone,tamanho,perda,,,,,,,,,
+E3,convnext_tiny,224,comum,0.9581,0.0028,0.8939,0.0263,0.9229,0.0097,0.877,0.0119,3
+E4,convnext_tiny,384,ponderada,0.9565,,0.9091,,0.9231,,0.869,,1
+E2,convnext_tiny,224,ponderada,0.9534,0.0028,0.8182,0.0,0.9195,0.0042,0.869,0.0105,3
+E4,efficientnetv2_s,384,ponderada,0.9521,,0.931,,0.9131,,0.8571,,1
+E3,convnext_tiny,224,ordinal,0.952,0.0116,0.8333,0.0262,0.8994,0.0132,0.8267,0.0239,3
+E3,efficientnetv2_s,224,ordinal,0.9044,,0.7273,,0.8855,,0.8095,,1
+E2,efficientnetv2_s,224,ponderada,0.8879,,0.6364,,0.897,,0.8413,,1
+E3,efficientnetv2_s,224,comum,0.883,,0.6364,,0.9106,,0.8532,,1
+E1,convnext_tiny,224,ponderada,0.8558,,0.7727,,0.7619,,0.7222,,1
+E1,efficientnetv2_s,224,ponderada,0.8184,,0.7273,,0.7128,,0.6825,,1

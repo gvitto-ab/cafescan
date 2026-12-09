@@ -1,0 +1,8 @@
+{
+  "parametros_milhoes": 27.827818,
+  "arquivo_mb": 111.374627,
+  "pesos_fp16_mb": 55.655636,
+  "latencia_mediana_s": 0.05332615000043006,
+  "latencia_p95_s": 0.058148324999456234,
+  "threads_cpu": 6
+}

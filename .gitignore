@@ -7,3 +7,6 @@ dataset/
 modelos/
 # Histórico e fotos dos usuários do app
 registros/
+# MLflow do treino.py
+mlflow.db
+mlruns/

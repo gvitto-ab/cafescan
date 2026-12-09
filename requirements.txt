@@ -7,5 +7,5 @@ scikit-learn
 scikit-image
 pandas
 matplotlib
-grad-cam
+mlflow
 gradio>=5.0
